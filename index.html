@@ -1,0 +1,320 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DerpySounds</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Using FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Sidebar -->
+        <nav id="sidebar">
+            <div class="logo">
+                <img src="Logos/logo_derpysounds.png" alt="DerpySounds" id="app-logo">
+                <span>DerpySounds</span>
+            </div>
+            
+            <div class="nav-group">
+                <a href="#" class="nav-item active" data-target="view-home">
+                    <i class="fa-solid fa-house"></i> Home
+                </a>
+            </div>
+
+            <div class="nav-group">
+                <h3>Franchises</h3>
+                <div class="franchise-list">
+                    <a href="#" class="franchise-item" data-target="view-franchise" data-id="mlp">
+                        <div class="franchise-icon"><img src="logos/mlp.png" alt="My Little Pony"></div>
+                        <div class="franchise-info">
+                            <span class="name">My Little Pony</span>
+                            <span class="sub">Hasbro</span>
+                        </div>
+                    </a>
+                    <a href="#" class="franchise-item" data-target="view-franchise" data-id="sonic">
+                        <div class="franchise-icon"><img src="Logos/sonic_logo.png.png" alt="Sonic"></div>
+                        <div class="franchise-info">
+                            <span class="name">Sonic</span>
+                            <span class="sub">Sega</span>
+                        </div>
+                    </a>
+                    <a href="#" class="franchise-item" data-target="view-franchise" data-id="pokemon">
+                        <div class="franchise-icon"><img src="Logos/pokemon_logo.png" alt="Pokemon"></div>
+                        <div class="franchise-info">
+                            <span class="name">Pokemon</span>
+                            <span class="sub">Nintendo</span>
+                        </div>
+                    </a>
+                     <a href="#" class="franchise-item" data-target="view-franchise" data-id="zelda">
+                        <div class="franchise-icon"><img src="Logos/zelda_logo.png" alt="Zelda"></div>
+                        <div class="franchise-info">
+                            <span class="name">Zelda</span>
+                            <span class="sub">Nintendo</span>
+                        </div>
+                    </a>
+                     <a href="#" class="franchise-item" data-target="view-franchise" data-id="dbz">
+                        <div class="franchise-icon"><img src="Logos/dbz_logo.png" alt="Dragon Ball Z"></div>
+                        <div class="franchise-info">
+                            <span class="name">Dragon Ball Z</span>
+                            <span class="sub">Toei</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main id="content">
+            <!-- Top Bar (Search) -->
+            <header id="top-bar">
+                <div class="search-bar">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Search..." id="search-input">
+                </div>
+
+            </header>
+
+            <!-- Views -->
+            <div id="view-home" class="view active">
+                
+                <!-- Search Results Container (Hidden by default) -->
+                <div id="search-results-container" style="display: none;">
+                    <h2 style="margin-bottom: 20px; font-weight: 700; font-size: 1.8rem;">Resultados de Búsqueda</h2>
+                    <div class="home-grid" id="search-results"></div>
+                </div>
+
+                <!-- Default Home Content Wrapper -->
+                <div id="home-content">
+                    <!-- Carousel -->
+                    <div class="carousel">
+                        <div class="carousel-item active">
+                            <img src="BANNER.jpg" alt="Featured">
+                            <div class="carousel-caption">
+                                <h2>DerpySounds</h2>
+                                <p>EPIC MUSIC</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Top Picks Section -->
+                    <h2 style="margin-bottom: 20px; font-weight: 700; font-size: 1.8rem;">Top Picks</h2>
+                    <div class="home-grid">
+                         <div class="song-card" onclick="playSong('sonic', 0)">
+                            <img src="img/sonic_2.webp" alt="Endless Possibility">
+                            <div class="card-info">
+                                <div class="card-title">Endless Possibility</div>
+                                <div class="card-artist">Sonic Unleashed</div>
+                            </div>
+                        </div>
+                        <div class="song-card" onclick="playSong('mlp', 0)">
+                            <img src="img/PinkiePie.webp" alt="Smile Song">
+                            <div class="card-info">
+                                <div class="card-title">Smile Song</div>
+                                <div class="card-artist">Pinkie Pie</div>
+                            </div>
+                        </div>
+                        <div class="song-card" onclick="playSong('pokemon', 0)">
+                            <img src="img/pokemon_latino.png" alt="Atrápalos Ya">
+                            <div class="card-info">
+                                <div class="card-title">¡Atrápalos Ya!</div>
+                                <div class="card-artist">Pokemon Latino</div>
+                            </div>
+                        </div>
+                        <div class="song-card" onclick="playSong('dbz', 0)">
+                            <img src="img/dragooooon.webp" alt="Cha-La Head-Cha-La">
+                            <div class="card-info">
+                                <div class="card-title">Cha-La Head-Cha-La</div>
+                                <div class="card-artist">Dragon Ball Z</div>
+                            </div>
+                        </div>
+                        <div class="song-card" onclick="playSong('zelda', 0)">
+                            <img src="img/majora.webp" alt="Song of Healing">
+                            <div class="card-info">
+                                <div class="card-title">Song of Healing</div>
+                                <div class="card-artist">Majora's Mask</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sonic Classics -->
+                    <h2 style="margin-bottom: 20px; margin-top: 40px; font-weight: 700; font-size: 1.8rem;">Sonic Classics</h2>
+                    <div class="home-grid">
+                        <div class="song-card" onclick="playSong('sonic', 1)">
+                            <img src="img/Sonic_Adventure_2_box_artwork.webp" alt="Live and Learn">
+                            <div class="card-info">
+                                <div class="card-title">Live and Learn</div>
+                                <div class="card-artist">Sonic Adventure 2</div>
+                            </div>
+                        </div>
+                        <div class="song-card" onclick="playSong('sonic', 2)">
+                            <img src="img/sonic_1921.jpg" alt="Green Hill">
+                            <div class="card-info">
+                                <div class="card-title">Green Hill Zone</div>
+                                <div class="card-artist">Sonic 1</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Anime Openings -->
+                    <h2 style="margin-bottom: 20px; margin-top: 40px; font-weight: 700; font-size: 1.8rem;">Anime Openings</h2>
+                    <div class="home-grid">
+                        <div class="song-card" onclick="playSong('dbz', 1)">
+                            <img src="img/Adrian.jpg" alt="Ángeles Fuimos">
+                            <div class="card-info">
+                                <div class="card-title">Ángeles Fuimos</div>
+                                <div class="card-artist">Dragon Ball Z</div>
+                            </div>
+                        </div>
+                        <div class="song-card" onclick="playSong('pokemon', 1)">
+                            <img src="img/vs_lance.webp" alt="Battle! Lance & Red">
+                            <div class="card-info">
+                                <div class="card-title">Battle! Lance & Red</div>
+                                <div class="card-artist">Pokemon HGSS</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pony Mix -->
+                    <h2 style="margin-bottom: 20px; margin-top: 40px; font-weight: 700; font-size: 1.8rem;">Pony Mix</h2>
+                    <div class="home-grid">
+                        <div class="song-card" onclick="playSong('mlp', 1)">
+                            <img src="img/grills.jpg" alt="Helping Twilight">
+                            <div class="card-info">
+                                <div class="card-title">Helping Twilight Win the Crown</div>
+                                <div class="card-artist">Equestria Girls</div>
+                            </div>
+                        </div>
+                        <div class="song-card" onclick="playSong('mlp', 2)">
+                            <img src="img/nose.png" alt="Awesome As I Wanna Be">
+                            <div class="card-info">
+                                <div class="card-title">Awesome As I Wanna Be</div>
+                                <div class="card-artist">Rainbow Dash</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Franchise View -->
+            <div id="view-franchise" class="view hidden">
+                <div class="franchise-header">
+                    <h1 id="franchise-title">Franchise Name</h1>
+                    <p id="franchise-subtitle">Publisher</p>
+                </div>
+                <div class="home-grid" id="franchise-song-list">
+                    <!-- Songs will be injected here by JS -->
+                </div>
+            </div>
+
+            <!-- Player View -->
+            <div id="view-player" class="view hidden">
+                <div class="player-header">
+                    <h1 id="player-title">Select a Song</h1>
+                    <div class="song-meta" id="player-artist">Choose a song to play</div>
+                </div>
+                
+                <div class="player-content-grid">
+                    <div class="player-left-col">
+                        <div class="player-main-card">
+                            <img src="https://placehold.co/400x250/1a1a1a/FFF?text=No+Song+Selected" alt="Album Art" class="player-art" id="player-art-main">
+                        </div>
+                    </div>
+                    <div class="player-right-col">
+                        <div class="player-tabs">
+                            <button class="tab-btn active" data-tab="lyrics">Lyrics</button>
+                            <button class="tab-btn" data-tab="info">Info</button>
+                            <button class="tab-btn" data-tab="context">Contexto</button>
+                            <button class="tab-btn" data-tab="lore">Lore</button>
+                            <button class="tab-btn" data-tab="composition">Composición</button>
+                        </div>
+                        <div class="tab-content-container">
+                            <div class="tab-content active" id="tab-lyrics">
+                                <h3>Lyrics</h3>
+                                <div id="player-lyrics">
+                                    <p>Select a song to view lyrics...</p>
+                                </div>
+                            </div>
+                            <div class="tab-content" id="tab-info">
+                                <h3>Información</h3>
+                                <p id="player-info">Select a song...</p>
+                            </div>
+                            <div class="tab-content" id="tab-context">
+                                <h3>Contexto en la Historia</h3>
+                                <p id="player-context">Select a song...</p>
+                            </div>
+                            <div class="tab-content" id="tab-lore">
+                                <h3>Lore</h3>
+                                <p id="player-lore">Select a song...</p>
+                            </div>
+                            <div class="tab-content" id="tab-composition">
+                                <h3>Composición</h3>
+                                <p id="player-composition">Select a song...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Wiki View -->
+            <div id="view-wiki" class="view hidden">
+                <div class="wiki-header">
+                    <h1 id="wiki-title">Song Wiki</h1>
+                </div>
+                <div class="wiki-grid">
+                    <div class="wiki-col">
+                        <div class="wiki-section">
+                            <h3>Información</h3>
+                            <p id="wiki-info">Select a song...</p>
+                        </div>
+                        <div class="wiki-section">
+                            <h3>Contexto en la Historia</h3>
+                            <p id="wiki-context">Select a song...</p>
+                        </div>
+                    </div>
+                    <div class="wiki-col">
+                        <div class="wiki-section">
+                            <h3>Lore</h3>
+                            <p id="wiki-lore">Select a song...</p>
+                        </div>
+                        <div class="wiki-section">
+                            <h3>Composición</h3>
+                            <p id="wiki-composition">Select a song...</p>
+                        </div>
+                    </div>
+                    <div class="wiki-col">
+                        <h3>Lyrics</h3>
+                        <div class="wiki-lyrics" id="wiki-lyrics-content">
+                            <p>Select a song...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+<!-- Player Bar (Persistent) -->
+        <footer id="player-bar">
+            <div class="pb-song-info">
+                <div class="pb-title" id="pb-title">No Song Playing</div>
+                <div class="pb-artist" id="pb-artist">Select a song</div>
+            </div>
+            <div class="pb-controls">
+                <div class="pb-buttons">
+                    <button><i class="fa-solid fa-backward-step"></i></button>
+                    <button class="pb-play" id="pb-play"><i class="fa-solid fa-play"></i></button>
+                    <button><i class="fa-solid fa-forward-step"></i></button>
+                </div>
+                <div class="pb-progress">
+                    <span>0:00</span>
+                    <div class="progress-bar"><div class="progress-fill" style="width: 0%;"></div></div>
+                    <span>0:00</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
